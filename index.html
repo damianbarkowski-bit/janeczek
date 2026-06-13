@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Przychodnia Weterynaryjna Janeczek — Wrocław, od 1951</title>
+<meta name="description" content="Przychodnia Weterynaryjna Witold Janeczek we Wrocławiu — od 1951 roku. Wiodący ośrodek stomatologii i ortodoncji weterynaryjnej, chirurgia, diagnostyka USG/RTG, kardiologia i okulistyka. Lekarze związani z Uniwersytetem Przyrodniczym.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#2f857a;
+    --teal-deep:#1f6157;
+    --teal-br:#4ba99b;
+    --mint:#eaf4f0;
+    --mint-2:#f3f9f6;
+    --coral:#e8765a;
+    --coral-deep:#cf5d42;
+    --cream:#fbf9f4;
+    --ink:#22332f;
+    --ink-soft:#5d6b66;
+    --taupe:#a9b3ae;
+    --line:rgba(34,51,47,.12);
+    --line-d:rgba(75,169,155,.24);
+    --display:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--ui);font-size:18px;line-height:1.65;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;line-height:1.16;letter-spacing:-.01em;}
+  p{margin:0 0 1em;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 16px;}
+  .eyebrow.dk{color:var(--teal-br);}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(251,249,244,.92);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;}
+  .brand .mk{width:30px;height:30px;flex:none;}
+  .brand span{display:block;font-family:var(--ui);font-size:9.5px;font-weight:600;letter-spacing:.16em;color:var(--ink-soft);margin-top:1px;text-transform:uppercase;}
+  .nav-links{display:flex;gap:28px;align-items:center;list-style:none;margin:0;padding:0;}
+  .nav-links a{font-size:14.5px;font-weight:500;text-decoration:none;color:var(--ink);opacity:.82;transition:.2s;}
+  .nav-links a:hover{opacity:1;color:var(--teal-deep);}
+  .nav-cta{font-size:14.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--teal-deep);border-radius:999px;padding:10px 20px;white-space:nowrap;transition:.2s;}
+  .nav-cta:hover{background:var(--teal);}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 78% 30%,#e3f1ec,transparent 60%),linear-gradient(165deg,#f3f9f6,#eaf4f0 80%,#e1efe9);}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;padding:78px 0 84px;}
+  .hero h1{font-size:clamp(38px,5.6vw,64px);color:var(--ink);line-height:1.08;}
+  .hero h1 em{font-style:normal;color:var(--teal-deep);}
+  .hero-lede{font-size:20px;color:#4c5a55;max-width:480px;margin:22px 0 0;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
+  .btn{font-family:var(--ui);font-size:15.5px;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;transition:.2s;}
+  .btn-teal{background:var(--teal-deep);color:#fff;}
+  .btn-teal:hover{background:var(--teal);}
+  .btn-coral{background:var(--coral);color:#fff;}
+  .btn-coral:hover{background:var(--coral-deep);}
+  .btn-line{border:1.5px solid rgba(31,97,87,.32);color:var(--teal-deep);}
+  .btn-line:hover{border-color:var(--teal-deep);background:rgba(47,133,122,.08);}
+  .hero-note{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;}
+  .hero-note b{color:var(--coral-deep);font-weight:600;}
+  .paw-stage{position:relative;justify-self:center;width:100%;max-width:300px;}
+  .paw-stage svg{width:100%;height:auto;}
+
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(28px,4.2vw,42px);}
+  .section-head .lead{margin-top:14px;color:var(--ink-soft);font-size:19px;}
+
+  /* stats */
+  .stats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .stat{text-align:center;padding:6px;}
+  .stat .ic{width:40px;height:40px;margin:0 auto 12px;}
+  .stat .ic svg{width:40px;height:40px;stroke:var(--teal);fill:none;stroke-width:1.6;}
+  .stat .big{font-family:var(--display);font-size:26px;font-weight:700;color:var(--teal-deep);line-height:1;margin-bottom:6px;}
+  .stat p{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.4;}
+
+  /* o nas */
+  .about{background:var(--mint-2);}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .about-prose p{color:var(--ink-soft);font-size:19px;}
+  .about-prose p:last-child{margin-bottom:0;}
+  .about-prose strong{color:var(--ink);font-weight:600;}
+  .badge-card{background:linear-gradient(165deg,#2f857a,#1f6157);color:#fff;border-radius:18px;padding:38px 34px;}
+  .badge-card .yr{font-family:var(--display);font-size:44px;font-weight:700;line-height:1;}
+  .badge-card .yt{font-size:15px;color:#cde7e1;margin:6px 0 22px;}
+  .badge-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .badge-card li{position:relative;padding-left:28px;font-size:15.5px;color:#eafaf6;}
+  .badge-card li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--coral);}
+
+  /* uslugi */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px;transition:transform .2s,box-shadow .2s;}
+  .svc:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(31,97,87,.4);}
+  .svc .ic{width:48px;height:48px;border-radius:13px;background:var(--mint);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .svc .ic svg{width:26px;height:26px;stroke:var(--teal-deep);fill:none;stroke-width:1.7;}
+  .svc h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:7px;}
+  .svc p{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* specjalnosc */
+  .spec{background:var(--ink);color:#fff;border-radius:0;}
+  .spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+  .spec .eyebrow{color:var(--coral);}
+  .spec h2{font-size:clamp(28px,3.8vw,40px);color:#fff;margin-bottom:14px;}
+  .spec p{color:#b9c7c2;font-size:18px;margin:0 0 14px;line-height:1.6;}
+  .spec .feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+  .feat{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px 20px;}
+  .feat h3{font-family:var(--display);font-size:16px;font-weight:600;color:#fff;margin-bottom:4px;}
+  .feat p{font-size:13.5px;color:#a7b6b1;margin:0;line-height:1.45;}
+
+  /* zespol */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .doc{text-align:center;}
+  .doc .av{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(165deg,#4ba99b,#1f6157);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;font-weight:600;}
+  .doc h3{font-family:var(--display);font-size:16.5px;font-weight:600;margin-bottom:3px;}
+  .doc p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+
+  /* kontakt */
+  .contact{background:var(--mint-2);border-top:1px solid var(--line);}
+  .contact-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:54px;align-items:start;}
+  .contact dl{margin:0;}
+  .crow{padding:18px 0;border-bottom:1px solid var(--line);}
+  .crow:first-child{padding-top:0;}
+  .crow dt{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+  .crow dd{margin:0;font-size:19px;color:var(--ink);}
+  .crow dd a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+  .crow dd a:hover{border-color:var(--teal);}
+  .emerg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 32px;}
+  .emerg .lab{font-family:var(--ui);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-deep);font-weight:600;}
+  .emerg h3{font-family:var(--display);font-size:23px;font-weight:600;margin:11px 0 9px;}
+  .emerg p{color:var(--ink-soft);font-size:16px;margin:0 0 22px;}
+  .emerg-actions{display:flex;flex-wrap:wrap;gap:12px;}
+
+  footer{background:var(--ink);color:var(--taupe);padding:42px 0;}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
+  .foot .fb{font-family:var(--display);font-size:19px;font-weight:700;color:#fff;}
+  .foot .fm{font-family:var(--ui);font-size:12.5px;}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:900px){
+    .hero-inner,.about-grid,.spec-grid,.contact-grid{grid-template-columns:1fr;gap:42px;}
+    .paw-stage{max-width:220px;order:-1;}
+    .stats-grid{grid-template-columns:1fr 1fr;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    .team-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);padding:20px 28px;gap:16px;}
+    .nav-links.open .nav-cta{width:max-content;}
+    section{padding:62px 0;}
+    .svc-grid,.spec .feats{grid-template-columns:1fr;}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.reveal{opacity:1;transform:none;transition:none;}}
+  :focus-visible{outline:2px solid var(--teal-deep);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#eaf4f0"/><ellipse cx="13" cy="17" rx="3" ry="4" fill="#2f857a"/><ellipse cx="20" cy="14" rx="3" ry="4.2" fill="#2f857a"/><ellipse cx="27" cy="17" rx="3" ry="4" fill="#2f857a"/><path d="M20 30c-5 0-8-3-8-6 0-3 3-4 8-4s8 1 8 4c0 3-3 6-8 6z" fill="#e8765a"/></svg>
+      <span style="font-size:20px;line-height:1.05;">Janeczek<span>Weterynarz Wrocław · od 1951</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links" id="menu">
+        <li><a href="#onas">O nas</a></li>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#stomatologia">Stomatologia</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a class="nav-cta" href="tel:+48713466198">Umów wizytę</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Przychodnia weterynaryjna · Wrocław · od 1951</p>
+        <h1>Twój pupil<br>w <em>dobrych rękach</em></h1>
+        <p class="hero-lede">Lecznica z prawie 70-letnim doświadczeniem i zespołem specjalistów związanych z Uniwersytetem Przyrodniczym. Spokojnie, fachowo i z empatią — dla psów, kotów, królików i gryzoni.</p>
+        <div class="hero-actions">
+          <a class="btn btn-teal" href="tel:+48713466198">Umów wizytę</a>
+          <a class="btn btn-line" href="#uslugi">Nasze usługi</a>
+        </div>
+        <span class="hero-note"><b>Nagłe przypadki</b> przyjmujemy poza kolejnością — zadzwoń przed przyjazdem.</span>
+      </div>
+      <div class="paw-stage" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="92" fill="#eaf4f0"/>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#d4e8e2" stroke-width="2"/>
+          <!-- toe beans -->
+          <g fill="#2f857a">
+            <ellipse cx="58" cy="86" rx="12" ry="16" transform="rotate(-18 58 86)"/>
+            <ellipse cx="84" cy="64" rx="12" ry="17" transform="rotate(-6 84 64)"/>
+            <ellipse cx="116" cy="64" rx="12" ry="17" transform="rotate(6 116 64)"/>
+            <ellipse cx="142" cy="86" rx="12" ry="16" transform="rotate(18 142 86)"/>
+          </g>
+          <!-- heart palm pad -->
+          <path d="M100,154 C78,134 58,122 58,102 C58,88 70,80 82,84 C90,87 96,93 100,101 C104,93 110,87 118,84 C130,80 142,88 142,102 C142,122 122,134 100,154 Z" fill="#e8765a"/>
+          <!-- heartbeat -->
+          <path d="M40,176 H78 L86,162 L97,190 L108,168 L116,176 H160" fill="none" stroke="#2f857a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stats-grid reveal">
+        <div class="stat"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 12v8l5 3"/></svg></div><div class="big">Od 1951</div><p>Prawie 70 lat doświadczenia</p></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 40 40"><path d="M20 6l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9L7 15l9-1z"/></svg></div><div class="big">Profesorowie</div><p>Lekarze z Uniwersytetu Przyrodniczego</p></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 40 40"><rect x="8" y="10" width="24" height="20" rx="3"/><path d="M14 30v4M26 30v4M14 17l4 4 8-8"/></svg></div><div class="big">Diagnostyka</div><p>USG, RTG i laboratorium na miejscu</p></div>
+        <div class="stat"><div class="ic"><svg viewBox="0 0 40 40"><path d="M20 33C8 25 6 17 10 13c3-3 7-1 10 3 3-4 7-6 10-3 4 4 2 12-10 20z"/></svg></div><div class="big">Pogotowie</div><p>Nagłe przypadki poza kolejnością</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O NAS -->
+  <section class="about" id="onas">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-prose reveal">
+          <p class="eyebrow">O nas</p>
+          <h2 style="font-size:clamp(28px,4.2vw,42px);margin-bottom:20px;">Lecznica z tradycją<br>i nowoczesnym zapleczem</h2>
+          <p>Działamy we Wrocławiu już <strong>od 1951 roku</strong>, a w obecnym miejscu — na osiedlu Strachocin (Psie Pole) — od 1990 roku. To prawie siedem dekad pracy ze zwierzętami.</p>
+          <p>Nasz zespół tworzą doświadczeni specjaliści, z których wielu to wykładowcy <strong>Uniwersytetu Przyrodniczego we Wrocławiu</strong>. Do każdego pacjenta — psa, kota, królika czy gryzonia — podchodzimy z wiedzą, cierpliwością i empatią.</p>
+        </div>
+        <div class="badge-card reveal">
+          <div class="yr">1951</div>
+          <div class="yt">rok założenia lecznicy</div>
+          <ul>
+            <li>Prawie 70 lat doświadczenia</li>
+            <li>Lekarze związani z uczelnią</li>
+            <li>Pełna diagnostyka na miejscu</li>
+            <li>Opieka także nad gryzoniami</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USLUGI -->
+  <section id="uslugi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Usługi</p>
+        <h2>Kompleksowa opieka pod jednym dachem</h2>
+        <p class="lead">Od profilaktyki i szczepień po specjalistyczną chirurgię i diagnostykę obrazową.</p>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M13 4c-2 3-2 6 0 7s2 4 0 7M8 8c-1 2-1 4 0 6M18 8c1 2 1 4 0 6"/><path d="M7 22h12"/></svg></div><h3>Stomatologia i ortodoncja</h3><p>Wiodący ośrodek — leczenie wad zgryzu, implantologia, usuwanie kamienia.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M6 14l4-4 3 3 3-4 4 5"/><rect x="4" y="6" width="18" height="14" rx="2"/></svg></div><h3>Chirurgia i ortopedia</h3><p>Chirurgia miękka i twarda, ze znieczuleniem wziewnym i monitoringiem.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M13 22C5 16 4 11 7 8c2-2 5 0 6 2 1-2 4-4 6-2 3 3 2 8-6 14z"/></svg></div><h3>Kardiologia</h3><p>Diagnostyka i leczenie chorób serca, w tym wad wrodzonych.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="10" ry="6"/><circle cx="13" cy="13" r="3"/></svg></div><h3>Okulistyka</h3><p>Badanie i leczenie schorzeń oczu u psów i kotów.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M5 13a8 8 0 0 1 16 0M9 13a4 4 0 0 1 8 0"/><circle cx="13" cy="13" r="1.5"/></svg></div><h3>Choroby wewnętrzne i dermatologia</h3><p>Diagnostyka i leczenie układu pokarmowego, nerek, wątroby i skóry.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><rect x="5" y="4" width="16" height="18" rx="2"/><path d="M9 9h8M9 13h8M9 17h5"/></svg></div><h3>Profilaktyka i paszporty</h3><p>Szczepienia, odrobaczanie, chipowanie i paszporty na podróże.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><rect x="4" y="6" width="18" height="14" rx="2"/><path d="M8 16l3-4 3 3 2-3 2 4"/></svg></div><h3>USG, RTG i laboratorium</h3><p>Pełna diagnostyka obrazowa i badania krwi, moczu i kału na miejscu.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><path d="M13 5c4 0 7 3 7 6 0 5-7 10-7 10S6 16 6 11c0-3 3-6 7-6z"/><path d="M11 11h4M13 9v4"/></svg></div><h3>Dietetyka</h3><p>Dobór diety wspierającej leczenie i kondycję pupila.</p></div>
+        <div class="svc"><div class="ic"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="9"/><path d="M13 8v5l4 2"/></svg></div><h3>Ginekologia i andrologia</h3><p>Sterylizacje, kastracje oraz opieka nad rozrodem.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECJALNOSC -->
+  <section class="spec" id="stomatologia">
+    <div class="wrap">
+      <div class="spec-grid">
+        <div class="reveal">
+          <p class="eyebrow">Nasza specjalność</p>
+          <h2>Wiodący ośrodek stomatologii i ortodoncji</h2>
+          <p>To, co wyróżnia naszą lecznicę, to weterynaryjna stomatologia i ortodoncja na najwyższym poziomie. Leczymy wady zgryzu, prowadzimy implantologię i precyzyjną diagnostykę jamy ustnej.</p>
+          <div class="feats">
+            <div class="feat"><h3>Leczenie wad zgryzu</h3><p>Ortodoncja psów i kotów prowadzona przez specjalistów.</p></div>
+            <div class="feat"><h3>RTG stomatologiczne</h3><p>Dokładna ocena zębów i przyzębia pod kontrolą obrazu.</p></div>
+            <div class="feat"><h3>Usuwanie kamienia</h3><p>Profesjonalne czyszczenie i profilaktyka jamy ustnej.</p></div>
+            <div class="feat"><h3>Implantologia</h3><p>Zaawansowane zabiegi odtwórcze w obrębie uzębienia.</p></div>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;justify-content:center;">
+          <svg viewBox="0 0 200 200" style="width:78%;max-width:240px" aria-hidden="true">
+            <circle cx="100" cy="100" r="86" fill="#2a3a36"/>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#3c4f4a" stroke-width="2"/>
+            <path d="M100,150 C82,150 74,138 74,120 C74,98 82,78 100,78 C118,78 126,98 126,120 C126,138 118,150 100,150 Z" fill="#f3f9f6"/>
+            <path d="M100,78 C96,90 96,104 100,120 M100,78 C104,90 104,104 100,120" fill="none" stroke="#cdd9d5" stroke-width="2"/>
+            <path d="M100,150 c-4 0 -7 -6 -8 -14 M100,150 c4 0 7 -6 8 -14" fill="none" stroke="#cdd9d5" stroke-width="2"/>
+            <circle cx="100" cy="64" r="6" fill="#e8765a"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZESPOL -->
+  <section id="zespol">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Zespół</p>
+        <h2>Lekarze, którym powierzysz pupila</h2>
+      </div>
+      <div class="team-grid reveal">
+        <div class="doc"><div class="av">WJ</div><h3>prof. dr hab. Witold Janeczek</h3><p>Lekarz weterynarii · stomatologia</p></div>
+        <div class="doc"><div class="av">MJ</div><h3>prof. dr hab. Maciej Janeczek</h3><p>Lekarz weterynarii</p></div>
+        <div class="doc"><div class="av">BC</div><h3>lek. wet. Beata Chrzanowska</h3><p>Lekarz weterynarii</p></div>
+        <div class="doc"><div class="av">PK</div><h3>Paula Klecha</h3><p>Technik weterynarii</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:28px;">
+            <p class="eyebrow">Kontakt</p>
+            <h2>Zapraszamy do lecznicy</h2>
+          </div>
+          <dl>
+            <div class="crow"><dt>Adres</dt><dd>Przychodnia Weterynaryjna Janeczek<br>ul. Osadnicza 12, 51-515 Wrocław (os. Strachocin)</dd></div>
+            <div class="crow"><dt>Telefon</dt><dd><a href="tel:+48713466198">71 346 61 98</a> · <a href="tel:+48782957215">782 957 215</a></dd></div>
+            <div class="crow"><dt>Godziny</dt><dd>Poniedziałek–Piątek 10:00–19:00</dd></div>
+          </dl>
+        </div>
+        <div class="emerg reveal">
+          <p class="lab">Nagły przypadek</p>
+          <h3>Twój pupil potrzebuje pomocy?</h3>
+          <p>Nagłe przypadki przyjmujemy poza kolejnością. Zadzwoń przed przyjazdem, a przygotujemy się na wizytę jeszcze przed Waszym przybyciem.</p>
+          <div class="emerg-actions">
+            <a class="btn btn-coral" href="tel:+48713466198">Zadzwoń teraz</a>
+            <a class="btn btn-line" href="https://www.facebook.com/WeterynariaJaneczek/" target="_blank" rel="noopener">Napisz na Facebooku</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fb">Przychodnia Weterynaryjna Janeczek</span>
+    <span class="fm">© 2026 Przychodnia Weterynaryjna Witold Janeczek · ul. Osadnicza 12, Wrocław · od 1951</span>
+  </div>
+</footer>
+
+<script>
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);});
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
